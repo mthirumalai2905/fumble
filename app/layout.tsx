@@ -1,0 +1,10 @@
+import type { Metadata, Viewport } from 'next';
+import { Anek_Devanagari, Anek_Latin, Anek_Tamil } from 'next/font/google';
+import { Provider } from '@/lib/client';
+import './globals.css';
+const a = Anek_Latin({ subsets: ['latin'], variable: '--f-l', display: 'swap' });
+const b = Anek_Devanagari({ subsets: ['devanagari'], variable: '--f-d', display: 'swap' });
+const c = Anek_Tamil({ subsets: ['tamil'], variable: '--f-t', display: 'swap', preload: false });
+export const metadata: Metadata = { title: 'Fumble: talk in Hindi, Tamil and Hinglish', description: 'Text and voice conversations with ID-verified women. You pay only if she says yes.', manifest: '/manifest.webmanifest', icons: { icon: '/icon.svg' } };
+export const viewport: Viewport = { themeColor: '#ffc81e', width: 'device-width', initialScale: 1, viewportFit: 'cover', interactiveWidget: 'resizes-content' };
+export default ({ children }: { children: React.ReactNode }) => <html spellCheck={false} lang="hi" className={[a, b, c].map(x => x.variable).join(' ')} suppressHydrationWarning><body><Provider>{children}</Provider></body></html>;
